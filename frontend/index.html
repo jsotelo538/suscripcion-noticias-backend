@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html ng-app="app">
+<head>
+  <meta charset="UTF-8">
+  <title>Suscripción Noticias</title>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.7.9/angular.min.js"></script>
+  <script src="app.js"></script>
+</head>
+<body ng-controller="SubscriberCtrl">
+
+<h2>Registrar Suscriptor</h2>
+
+<form ng-submit="save()">
+  <input type="text" ng-model="subscriber.name" placeholder="Nombre" required>
+  <input type="email" ng-model="subscriber.email" placeholder="Correo" required>
+  <button type="submit">Registrar</button>
+</form>
+
+<h2>Lista de Suscriptores</h2>
+
+<table border="1">
+  <tr>
+    <th>ID</th>
+    <th>Nombre</th>
+    <th>Email</th>
+  </tr>
+  <tr ng-repeat="s in subscribers">
+    <td>{{s.id}}</td>
+    <td>{{s.name}}</td>
+    <td>{{s.email}}</td>
+  </tr>
+</table>
+
+<button ng-click="sendEmails()">Enviar correos</button>
+
+</body>
+</html>
